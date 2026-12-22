@@ -1,0 +1,228 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f8ff;
+    color: #20203a;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    box-shadow: 0 2px 12px #00000008;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #7055e8;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #7055e8;
+}
+
+.hero {
+    min-height: 480px;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, #eeeaff, #e2fff4);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    color: #7055e8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin: 20px 0;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: #7055e8;
+}
+
+.hero-content > p:not(.tag) {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.main-btn {
+    display: inline-block;
+    padding: 15px 25px;
+    background: #7055e8;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.main-btn:hover {
+    background: #523bc8;
+}
+
+.hero-image {
+    font-size: 160px;
+    background: white;
+    padding: 35px;
+    border-radius: 35px;
+    box-shadow: 0 15px 40px #7055e822;
+}
+
+.classes-section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.classes-section h2,
+.features h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.classes-section h2 span {
+    color: #7055e8;
+}
+
+.classes-section > p {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.class-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.class-card {
+    padding: 28px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #7055e8;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.class-card:hover {
+    background: #7055e8;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.features {
+    padding: 70px 8%;
+    background: #eeeaff;
+    text-align: center;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.feature {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 15px;
+}
+
+.feature div {
+    font-size: 45px;
+}
+
+.feature h3 {
+    margin: 15px 0;
+}
+
+.feature p {
+    color: #777;
+    line-height: 1.6;
+}
+
+footer {
+    background: #211d45;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+footer p {
+    margin-top: 12px;
+    color: #c4c0dc;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 55px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-image {
+        font-size: 90px;
+        align-self: center;
+    }
+
+    .class-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+}
