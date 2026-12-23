@@ -226,3 +226,27 @@ footer p {
         grid-template-columns: 1fr;
     }
 }
+
+#learningPage {
+    padding: 20px;
+    text-align: center;
+}
+
+#learningPage button {
+    cursor: pointer;
+    margin: 10px;
+    padding: 12px 20px;
+    border-radius: 12px;
+}
+
+#subjectContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#learningPage h2 {
+    margin-top: 25px;
+}
+
