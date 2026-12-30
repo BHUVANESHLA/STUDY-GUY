@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 1 English | STUDY GUY</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6ff;
+  color: #24304a;
+}
+header {
+  background: linear-gradient(120deg,#5268ed,#9b59d0);
+  color: white;
+  padding: 25px 16px;
+  text-align: center;
+}
+header h1 { margin: 0; }
+main { max-width: 850px; margin: auto; padding: 20px; }
+.lesson {
+  background: white;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #00000010;
+}
+.lesson button {
+  border: 0;
+  background: #5268ed;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+}
+#viewer { display: none; margin-top: 20px; }
+iframe {
+  width: 100%;
+  height: 75vh;
+  border: 0;
+  border-radius: 10px;
+  background: white;
+}
+.back {
+  background: #26344d !important;
+  margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>STUDY GUY</h1>
+  <p>Class 1 • English</p>
+</header>
+
+<main>
+  <section id="lessons">
+    <h2>English Lessons</h2>
+
+    <div class="lesson">
+      <h3>1. Two Little Hands</h3>
+      <button onclick="openLesson('01_Two_Little_Hands.pdf')">Lesson Answers</button>
+    </div>
+
+    <div class="lesson">
+      <h3>2. Greetings</h3>
+      <button onclick="openLesson('02_Greetings.pdf')">Lesson Answers</button>
+    </div>
+
+    <div class="lesson">
+      <h3>3. Picture Time</h3>
+      <button onclick="openLesson('03_Picture_Time.pdf')">Read Lesson</button>
+    </div>
+
+    <div class="lesson">
+      <h3>4. The Cap-seller and the Monkeys</h3>
+      <button onclick="openLesson('04_The_Cap-seller_and_the_Monkeys.pdf')">Read Lesson</button>
+    </div>
+
+    <div class="lesson">
+      <h3>5. A Farm</h3>
+      <button onclick="openLesson('05_A_Farm.pdf')">Read Lesson</button>
+    </div>
+
+    <div class="lesson">
+      <h3>6. Fun with Pictures</h3>
+      <button onclick="openLesson('06_Fun_with_Pictures.pdf')">Read Lesson</button>
+    </div>
+
+    <div class="lesson">
+      <h3>7. The Food we Eat</h3>
+      <button onclick="openLesson('07_The_Food_we_Eat.pdf')">Read Lesson</button>
+    </div>
+
+    <div class="lesson">
+      <h3>8. The Four Seasons</h3>
+      <button onclick="openLesson('08_The_Four_Seasons.pdf')">Read Lesson</button>
+    </div>
+
+    <div class="lesson">
+      <h3>9. Anandi's Rainbow</h3>
+      <button onclick="openLesson('09_Anandis_Rainbow.pdf')">Read Lesson</button>
+    </div>
+  </section>
+
+  <section id="viewer">
+    <button class="back" onclick="goBack()">← Back to Lessons</button>
+    <iframe id="pdfFrame" title="Lesson PDF"></iframe>
+  </section>
+</main>
+
+<script>
+function openLesson(filename) {
+  document.getElementById("lessons").style.display = "none";
+  document.getElementById("viewer").style.display = "block";
+  document.getElementById("pdfFrame").src =
+    "class-1/English/" + encodeURIComponent(filename);
+}
+
+function goBack() {
+  document.getElementById("pdfFrame").src = "";
+  document.getElementById("viewer").style.display = "none";
+  document.getElementById("lessons").style.display = "block";
+}
+</script>
+
+</body>
+</html>
