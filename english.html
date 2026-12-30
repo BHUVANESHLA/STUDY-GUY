@@ -5,22 +5,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Class 1 English | STUDY GUY</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f3f6ff;
   color: #24304a;
 }
+
 header {
-  background: linear-gradient(120deg,#5268ed,#9b59d0);
+  background: linear-gradient(120deg, #5268ed, #9b59d0);
   color: white;
   padding: 25px 16px;
   text-align: center;
 }
-header h1 { margin: 0; }
-main { max-width: 850px; margin: auto; padding: 20px; }
+
+header h1 {
+  margin: 0;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
 .lesson {
   background: white;
   padding: 16px;
@@ -28,16 +42,30 @@ main { max-width: 850px; margin: auto; padding: 20px; }
   border-radius: 14px;
   box-shadow: 0 3px 12px #00000010;
 }
+
+.lesson h3 {
+  margin-top: 0;
+}
+
 .lesson button {
   border: 0;
   background: #5268ed;
   color: white;
-  padding: 11px 18px;
+  padding: 12px 20px;
   border-radius: 9px;
   font-size: 15px;
   cursor: pointer;
 }
-#viewer { display: none; margin-top: 20px; }
+
+.lesson button:active {
+  background: #394dcc;
+}
+
+#viewer {
+  display: none;
+  margin-top: 20px;
+}
+
 iframe {
   width: 100%;
   height: 75vh;
@@ -45,12 +73,18 @@ iframe {
   border-radius: 10px;
   background: white;
 }
+
 .back {
   background: #26344d !important;
   margin-bottom: 12px;
+  border: 0;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 9px;
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -59,74 +93,115 @@ iframe {
 </header>
 
 <main>
-  <section id="lessons">
-    <h2>English Lessons</h2>
 
-    <div class="lesson">
-      <h3>1. Two Little Hands</h3>
-      <button onclick="openLesson('01_Two_Little_Hands.pdf')">Lesson Answers</button>
-    </div>
+<section id="lessons">
 
-    <div class="lesson">
-      <h3>2. Greetings</h3>
-      <button onclick="openLesson('02_Greetings.pdf')">Lesson Answers</button>
-    </div>
+<h2>English Lesson Answers</h2>
 
-    <div class="lesson">
-      <h3>3. Picture Time</h3>
-      <button onclick="openLesson('03_Picture_Time.pdf')">Read Lesson</button>
-    </div>
+<div class="lesson">
+<h3>1. Two Little Hands</h3>
+<button onclick="openLesson('01_Unit1_Ch1_Two_Little_Hands_pages_1-14.pdf')">
+Lesson Answers
+</button>
+</div>
 
-    <div class="lesson">
-      <h3>4. The Cap-seller and the Monkeys</h3>
-      <button onclick="openLesson('04_The_Cap-seller_and_the_Monkeys.pdf')">Read Lesson</button>
-    </div>
+<div class="lesson">
+<h3>2. Greetings</h3>
+<button onclick="openLesson('02_Unit1_Ch2_Greetings_pages_15-46.pdf')">
+Lesson Answers
+</button>
+</div>
 
-    <div class="lesson">
-      <h3>5. A Farm</h3>
-      <button onclick="openLesson('05_A_Farm.pdf')">Read Lesson</button>
-    </div>
+<div class="lesson">
+<h3>3. Picture Time</h3>
+<button onclick="openLesson('03_Unit2_Ch1_Picture_Time_pages_47-53.pdf')">
+Lesson Answers
+</button>
+</div>
 
-    <div class="lesson">
-      <h3>6. Fun with Pictures</h3>
-      <button onclick="openLesson('06_Fun_with_Pictures.pdf')">Read Lesson</button>
-    </div>
+<div class="lesson">
+<h3>4. The Cap-seller and the Monkeys</h3>
+<button onclick="openLesson('04_Unit2_Ch2_Cap-seller_pages_54-74.pdf')">
+Lesson Answers
+</button>
+</div>
 
-    <div class="lesson">
-      <h3>7. The Food we Eat</h3>
-      <button onclick="openLesson('07_The_Food_we_Eat.pdf')">Read Lesson</button>
-    </div>
+<div class="lesson">
+<h3>5. A Farm</h3>
+<button onclick="openLesson('05_Unit2_Ch3_A_Farm_pages_75-83.pdf')">
+Lesson Answers
+</button>
+</div>
 
-    <div class="lesson">
-      <h3>8. The Four Seasons</h3>
-      <button onclick="openLesson('08_The_Four_Seasons.pdf')">Read Lesson</button>
-    </div>
+<div class="lesson">
+<h3>6. Fun with Pictures</h3>
+<button onclick="openLesson('06_Unit3_Ch1_Fun_with_Pictures_pages_84-97.pdf')">
+Lesson Answers
+</button>
+</div>
 
-    <div class="lesson">
-      <h3>9. Anandi's Rainbow</h3>
-      <button onclick="openLesson('09_Anandis_Rainbow.pdf')">Read Lesson</button>
-    </div>
-  </section>
+<div class="lesson">
+<h3>7. The Food we Eat</h3>
+<button onclick="openLesson('07_Unit3_Ch2_Food_we_Eat_pages_98-105.pdf')">
+Lesson Answers
+</button>
+</div>
 
-  <section id="viewer">
-    <button class="back" onclick="goBack()">← Back to Lessons</button>
-    <iframe id="pdfFrame" title="Lesson PDF"></iframe>
-  </section>
+<div class="lesson">
+<h3>8. The Four Seasons</h3>
+<button onclick="openLesson('08_Unit4_Ch1_Four_Seasons_pages_106-114.pdf')">
+Lesson Answers
+</button>
+</div>
+
+<div class="lesson">
+<h3>9. Anandi's Rainbow</h3>
+<button onclick="openLesson('09_Unit4_Ch2_Anandis_Rainbow_pages_115-118.pdf')">
+Lesson Answers
+</button>
+</div>
+
+</section>
+
+<section id="viewer">
+
+<button class="back" onclick="goBack()">
+← Back to Lessons
+</button>
+
+<iframe id="pdfFrame" title="Lesson Answers"></iframe>
+
+</section>
+
 </main>
 
 <script>
+
 function openLesson(filename) {
+
   document.getElementById("lessons").style.display = "none";
+
   document.getElementById("viewer").style.display = "block";
+
   document.getElementById("pdfFrame").src =
-    "class-1/English/" + encodeURIComponent(filename);
+    encodeURIComponent(filename);
+
+  window.scrollTo(0, 0);
+
 }
 
 function goBack() {
+
   document.getElementById("pdfFrame").src = "";
+
   document.getElementById("viewer").style.display = "none";
+
   document.getElementById("lessons").style.display = "block";
+
+  window.scrollTo(0, 0);
+
 }
+
 </script>
 
 </body>
