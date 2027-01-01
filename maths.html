@@ -1,1 +1,167 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 1 Mathematics | STUDY GUY</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .maths-page {
+            max-width: 950px;
+            margin: 25px auto;
+            padding: 20px;
+        }
+
+        .maths-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .lesson-card {
+            background: white;
+            padding: 20px;
+            margin: 22px 0;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        .lesson-card h2 {
+            color: #2563eb;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 550px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .download-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-button {
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="maths-page">
+
+    <button class="back-button" onclick="history.back()">
+        ← Back
+    </button>
+
+    <div class="maths-heading">
+        <h1>Class 1 Mathematics</h1>
+        <p>STUDY GUY – Learn Maths the Easy Way!</p>
+        <p>Choose a lesson and read its answers below.</p>
+    </div>
+
+    <div id="lessons"></div>
+
+</main>
+
+<script>
+const mathsLessons = [
+    {
+        title: "Finding the Furry Cat",
+        file: "01_Finding_the_Furry_Cat_from_page_1.pdf"
+    },
+    {
+        title: "Long and Round",
+        file: "02_Long_and_Round_from_page_10.pdf"
+    },
+    {
+        title: "Mango Treat",
+        file: "Class_1_Maths_Chapter_3_Mango_Treat_Answers.pdf"
+    },
+    {
+        title: "Making 10",
+        file: "Class_1_Maths_Chapter_4_Making_10_Answers.pdf"
+    },
+    {
+        title: "How Many",
+        file: "05_How_Many_from_page_48.pdf"
+    },
+    {
+        title: "Vegetable Farm",
+        file: "Class_1_Maths_Chapter_6_Vegetable_Farm_Answers.pdf"
+    },
+    {
+        title: "Lina's Family",
+        file: "Class_1_Maths_Chapter_7_Linas_Family_Answers.pdf"
+    },
+    {
+        title: "Fun with Numbers",
+        file: "08_Fun_with_Numbers_from_page_84.pdf"
+    },
+    {
+        title: "Utsav",
+        file: "09_Utsav_from_page_98.pdf"
+    },
+    {
+        title: "My Day",
+        file: "10_My_Day_from_page_105.pdf"
+    },
+    {
+        title: "How Many Times",
+        file: "11_How_Many_Times_from_page_111.pdf"
+    },
+    {
+        title: "How Much Can We Spend",
+        file: "12_How_Much_Can_We_Spend_from_page_115.pdf"
+    },
+    {
+        title: "Toys and Puzzles",
+        file: "13_Toys_and_Puzzles_from_page_120.pdf"
+    }
+];
+
+const lessonsContainer = document.getElementById("lessons");
+
+mathsLessons.forEach(function(lesson, index) {
+
+    const card = document.createElement("section");
+    card.className = "lesson-card";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Lesson " + (index + 1) + ": " + lesson.title;
+
+    const viewer = document.createElement("iframe");
+    viewer.className = "pdf-viewer";
+    viewer.src = lesson.file;
+    viewer.title = lesson.title + " PDF";
+
+    const download = document.createElement("a");
+    download.className = "download-link";
+    download.href = lesson.file;
+    download.download = "";
+    download.textContent = "Download PDF";
+
+    card.appendChild(heading);
+    card.appendChild(viewer);
+    card.appendChild(download);
+
+    lessonsContainer.appendChild(card);
+});
+</script>
+
+</body>
+</html>
+
