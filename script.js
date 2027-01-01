@@ -14,6 +14,7 @@ const classSubjects = {
     10: ["Mathematics", "Science", "Social Science", "English"]
 };
 
+// Create the subject/lesson page
 const learningPage = document.createElement("div");
 learningPage.id = "learningPage";
 learningPage.style.display = "none";
@@ -23,6 +24,7 @@ classContainer.parentNode.insertBefore(
     classContainer.nextSibling
 );
 
+// Display Class 1 to Class 10
 classContainer.innerHTML = "";
 
 for (let i = 1; i <= 10; i++) {
@@ -31,13 +33,14 @@ for (let i = 1; i <= 10; i++) {
     card.className = "class-card";
     card.textContent = "Class " + i;
 
-    card.onclick = function() {
+    card.onclick = function () {
         openClass(i);
     };
 
     classContainer.appendChild(card);
 }
 
+// Open a class and show its subjects
 function openClass(classNumber) {
     classContainer.style.display = "none";
     learningPage.style.display = "block";
@@ -52,13 +55,13 @@ function openClass(classNumber) {
     const subjectContainer =
         document.getElementById("subjectContainer");
 
-    classSubjects[classNumber].forEach(function(subject) {
+    classSubjects[classNumber].forEach(function (subject) {
         const button = document.createElement("button");
 
         button.className = "class-card";
         button.textContent = subject;
 
-        button.onclick = function() {
+        button.onclick = function () {
             openSubject(classNumber, subject);
         };
 
@@ -66,8 +69,10 @@ function openClass(classNumber) {
     });
 }
 
+// Open the selected subject page
 function openSubject(classNumber, subject) {
 
+    // Class 1
     if (classNumber === 1 && subject === "Mathematics") {
         window.location.href = "maths.html";
         return;
@@ -78,6 +83,18 @@ function openSubject(classNumber, subject) {
         return;
     }
 
+    // Class 2
+    if (classNumber === 2 && subject === "Mathematics") {
+        window.location.href = "class2-maths.html";
+        return;
+    }
+
+    if (classNumber === 2 && subject === "English") {
+        window.location.href = "class2-english.html";
+        return;
+    }
+
+    // Other classes – content coming soon
     learningPage.innerHTML = `
         <button onclick="openClass(${classNumber})">
             ← Back to Subjects
@@ -88,6 +105,7 @@ function openSubject(classNumber, subject) {
     `;
 }
 
+// Return to the class list
 function goHome() {
     learningPage.style.display = "none";
     classContainer.style.display = "grid";
