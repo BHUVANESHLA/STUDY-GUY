@@ -14,7 +14,6 @@ const classSubjects = {
     10: ["Mathematics", "Science", "Social Science", "English"]
 };
 
-// Create learning page
 const learningPage = document.createElement("div");
 learningPage.id = "learningPage";
 learningPage.style.display = "none";
@@ -24,7 +23,6 @@ classContainer.parentNode.insertBefore(
     classContainer.nextSibling
 );
 
-// Create class buttons
 classContainer.innerHTML = "";
 
 for (let i = 1; i <= 10; i++) {
@@ -33,16 +31,14 @@ for (let i = 1; i <= 10; i++) {
     card.className = "class-card";
     card.textContent = "Class " + i;
 
-    card.onclick = function () {
+    card.onclick = function() {
         openClass(i);
     };
 
     classContainer.appendChild(card);
 }
 
-// Open class page
 function openClass(classNumber) {
-
     classContainer.style.display = "none";
     learningPage.style.display = "block";
 
@@ -57,7 +53,6 @@ function openClass(classNumber) {
         document.getElementById("subjectContainer");
 
     classSubjects[classNumber].forEach(function(subject) {
-
         const button = document.createElement("button");
 
         button.className = "class-card";
@@ -71,31 +66,28 @@ function openClass(classNumber) {
     });
 }
 
-// Open subject page
 function openSubject(classNumber, subject) {
 
-    // Class 1 English page
+    if (classNumber === 1 && subject === "Mathematics") {
+        window.location.href = "maths.html";
+        return;
+    }
+
     if (classNumber === 1 && subject === "English") {
         window.location.href = "english.html";
         return;
     }
 
-    // Other subjects
     learningPage.innerHTML = `
         <button onclick="openClass(${classNumber})">
             ← Back to Subjects
         </button>
-
         <h2>Class ${classNumber}</h2>
         <h3>${subject}</h3>
-
-        <p>Welcome to ${subject} learning!</p>
-
-        <h3>Chapters coming soon</h3>
+        <p>Lessons coming soon.</p>
     `;
 }
 
-// Return to classes
 function goHome() {
     learningPage.style.display = "none";
     classContainer.style.display = "grid";
