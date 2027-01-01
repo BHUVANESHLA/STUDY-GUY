@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDY GUY | Class 2 English</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6ff;
+            color: #222;
+        }
+
+        header {
+            background: linear-gradient(135deg, #5636d8, #9271ff);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .lesson {
+            background: white;
+            padding: 17px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #00000012;
+        }
+
+        .lesson h3 {
+            margin-top: 0;
+        }
+
+        button {
+            background: #6545e8;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 5px 5px 5px 0;
+        }
+
+        button:hover {
+            background: #4326b5;
+        }
+
+        iframe {
+            width: 100%;
+            height: 650px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        #viewer {
+            display: none;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>STUDY GUY</h1>
+    <p>Class 2 • English</p>
+    <p>Textbook Exercise Answers</p>
+</header>
+
+<div class="container">
+
+    <button onclick="goBack()">← Back to Classes</button>
+
+    <h2>English Lessons</h2>
+    <p>Select a lesson to view its answers.</p>
+
+    <div id="lessons"></div>
+
+    <div id="viewer">
+        <h2 id="lessonTitle"></h2>
+        <button onclick="closePDF()">← Back to Lessons</button>
+        <iframe id="pdfViewer"></iframe>
+        <br>
+        <a id="downloadLink" target="_blank">
+            <button>Open / Download PDF</button>
+        </a>
+    </div>
+
+</div>
+
+<script>
+const lessons = [
+    {
+        name: "My Bicycle",
+        file: "01_Unit1_Ch1_My_Bicycle_from_page_1.pdf"
+    },
+    {
+        name: "Out, Out",
+        file: "02_Unit1_Ch2_Out_Out_from_page_8.pdf"
+    },
+    {
+        name: "It Is Fun",
+        file: "03_Unit2_Ch1_It_is_Fun_from_page_18.pdf"
+    },
+    {
+        name: "Seeing Without Seeing",
+        file: "04_Unit2_Ch2_Seeing_without_Seeing_from_page_27.pdf"
+    },
+    {
+        name: "Come Back Soon",
+        file: "05_Unit3_Ch1_Come_Back_Soon_from_page_37.pdf"
+    },
+    {
+        name: "Home and School",
+        file: "06_Unit3_Ch2_Home_and_School_from_page_42.pdf"
+    },
+    {
+        name: "My Town",
+        file: "07_Unit3_Ch3_My_Town_from_page_48.pdf"
+    },
+    {
+        name: "Show of Clouds",
+        file: "08_Unit4_Ch1_Show_of_Clouds_from_page_54.pdf"
+    },
+    {
+        name: "My Name",
+        file: "09_Unit4_Ch2_My_Name_from_page_61.pdf"
+    },
+    {
+        name: "The Crow",
+        file: "10_Unit4_Ch3_The_Crow_from_page_68.pdf"
+    }
+];
+
+const lessonsContainer = document.getElementById("lessons");
+
+lessons.forEach((lesson, index) => {
+    const div = document.createElement("div");
+    div.className = "lesson";
+
+    div.innerHTML = `
+        <h3>${index + 1}. ${lesson.name}</h3>
+        <button onclick="openPDF(${index})">
+            Lesson Answers
+        </button>
+    `;
+
+    lessonsContainer.appendChild(div);
+});
+
+function openPDF(index) {
+    const lesson = lessons[index];
+
+    document.getElementById("lessons").style.display = "none";
+    document.getElementById("viewer").style.display = "block";
+
+    document.getElementById("lessonTitle").textContent = lesson.name;
+    document.getElementById("pdfViewer").src =
+        encodeURI(lesson.file) + "#toolbar=1";
+
+    document.getElementById("downloadLink").href =
+        encodeURI(lesson.file);
+}
+
+function closePDF() {
+    document.getElementById("pdfViewer").src = "";
+    document.getElementById("viewer").style.display = "none";
+    document.getElementById("lessons").style.display = "block";
+}
+
+function goBack() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
