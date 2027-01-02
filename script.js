@@ -14,7 +14,6 @@ const classSubjects = {
     10: ["Mathematics", "Science", "Social Science", "English"]
 };
 
-// Create the subject/lesson page
 const learningPage = document.createElement("div");
 learningPage.id = "learningPage";
 learningPage.style.display = "none";
@@ -24,7 +23,7 @@ classContainer.parentNode.insertBefore(
     classContainer.nextSibling
 );
 
-// Display Class 1 to Class 10
+// Display classes
 classContainer.innerHTML = "";
 
 for (let i = 1; i <= 10; i++) {
@@ -40,7 +39,7 @@ for (let i = 1; i <= 10; i++) {
     classContainer.appendChild(card);
 }
 
-// Open a class and show its subjects
+// Open class subjects
 function openClass(classNumber) {
     classContainer.style.display = "none";
     learningPage.style.display = "block";
@@ -69,7 +68,7 @@ function openClass(classNumber) {
     });
 }
 
-// Open the selected subject page
+// Connect subjects to their pages
 function openSubject(classNumber, subject) {
 
     // Class 1
@@ -94,7 +93,6 @@ function openSubject(classNumber, subject) {
         return;
     }
 
-    // Other classes – content coming soon
     learningPage.innerHTML = `
         <button onclick="openClass(${classNumber})">
             ← Back to Subjects
@@ -105,7 +103,7 @@ function openSubject(classNumber, subject) {
     `;
 }
 
-// Return to the class list
+// Back to classes
 function goHome() {
     learningPage.style.display = "none";
     classContainer.style.display = "grid";
